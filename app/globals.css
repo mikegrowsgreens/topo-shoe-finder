@@ -36,7 +36,7 @@ body {
 /* Contour-line motif — the identity carrier. Subtle, never decorative-blob. */
 .contour-bg {
   background-image: url("/contours.svg");
-  background-size: 1200px 800px;
+  background-size: 1600px 1000px;
   background-repeat: repeat;
 }
 
