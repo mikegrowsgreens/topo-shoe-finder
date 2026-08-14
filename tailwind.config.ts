@@ -1,5 +1,6 @@
 import type { Config } from "tailwindcss";
 
+// Palette + type are decisions, not defaults — see DESIGN.md ("USGS quad map").
 const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,31 +10,27 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: "#1A365D",
-        teal: "#00A0A0",
-        "teal-dark": "#007A7A",
-        "topo-black": "#1A1A1A",
-        "warm-gray": {
-          50: "#FAFAFA",
-          100: "#F5F5F5",
-          200: "#E5E5E5",
-          400: "#A3A3A3",
-          600: "#525252",
-          800: "#262626",
+        stone: {
+          50: "#EFEBDD",
+          100: "#E6E1CF",
+          200: "#D6D0B8",
         },
+        card: "#F7F4EA",
+        ink: "#1F2A1D",
+        "ink-soft": "#54604F",
+        contour: "#8A7A56",
+        pine: "#24371F",
+        "pine-deep": "#182615",
+        woodland: "#3D6140",
+        "woodland-soft": "#8FB98F",
+        blaze: "#E8630C",
+        "blaze-dark": "#C24F05",
+        "blaze-deep": "#A84303",
+        "contour-ink": "#6E6142",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-      },
-      spacing: {
-        "1": "8px",
-        "2": "16px",
-        "3": "24px",
-        "4": "32px",
-        "5": "40px",
-        "6": "48px",
-        "8": "64px",
-        "10": "80px",
+        sans: ["var(--font-archivo)", "sans-serif"],
+        mono: ["var(--font-plex-mono)", "monospace"],
       },
     },
   },

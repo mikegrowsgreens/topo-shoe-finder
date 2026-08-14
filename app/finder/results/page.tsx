@@ -46,11 +46,11 @@ export default function ResultsPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center bg-gradient-to-br from-navy to-teal-dark">
+      <div className="contour-bg flex min-h-[70vh] items-center justify-center bg-pine">
         <div className="text-center">
-          <div className="mb-4 inline-block h-12 w-12 animate-spin rounded-full border-4 border-white/30 border-t-teal" role="status" aria-label="Finding your matches" />
-          <p className="text-xl font-bold text-white">Finding your perfect match...</p>
-          <p className="mt-1 text-white/60">Analyzing the Topo lineup against your answers</p>
+          <div className="mb-4 inline-block h-12 w-12 animate-spin rounded-full border-4 border-stone-50/30 border-t-blaze" role="status" aria-label="Finding your matches" />
+          <p className="text-xl font-bold text-stone-50">Scoring the catalog...</p>
+          <p className="mt-1 font-mono text-sm text-stone-200/70">20 shoes against your answers</p>
         </div>
       </div>
     );
@@ -59,26 +59,24 @@ export default function ResultsPage() {
   return (
     <div>
       {/* Results Header */}
-      <section className="bg-gradient-to-br from-navy via-navy/95 to-teal-dark px-6 py-12 text-center md:py-16">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-teal/20 px-4 py-1.5 text-sm font-medium text-teal">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            Quiz Complete
-          </div>
-          <h1 className="text-4xl font-extrabold tracking-tight text-white md:text-5xl">
-            Your Top Matches
+      <section className="relative overflow-hidden bg-pine px-6 py-12 md:py-16">
+        <div className="contour-bg absolute inset-0 opacity-[0.1]" aria-hidden="true" />
+        <div className="relative mx-auto max-w-4xl">
+          <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-woodland-soft">
+            Route complete
+          </p>
+          <h1 className="text-4xl font-extrabold uppercase tracking-tight text-stone-50 md:text-5xl">
+            Your top matches
           </h1>
-          <p className="mx-auto mt-3 max-w-lg text-lg text-white/70">
-            Based on your preferences, here are the best Topo Athletic shoes for you.
+          <p className="mt-3 max-w-lg text-lg text-stone-200">
+            Scored against your answers — specs, honest caveats, and shop links below.
           </p>
         </div>
       </section>
 
       {/* Result Cards */}
-      <section className="mx-auto max-w-6xl px-4 -mt-2 md:px-6">
-        <div className="grid items-stretch gap-6 md:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 pt-8 md:px-6">
+        <div className="grid items-stretch gap-6 lg:grid-cols-3">
           {results.map((result) => (
             <ResultCard key={result.shoe.id} result={result} />
           ))}
@@ -87,21 +85,21 @@ export default function ResultsPage() {
 
       {/* Comparison Table */}
       <section className="mx-auto max-w-6xl px-4 py-12 md:px-6">
-        <h2 className="mb-4 text-2xl font-extrabold tracking-tight text-navy md:text-3xl">
-          Side-by-Side Comparison
+        <h2 className="mb-4 text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
+          Side-by-side comparison
         </h2>
-        <div className="overflow-hidden rounded-2xl border border-warm-gray-200 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-lg border border-stone-200 bg-card shadow-sm">
           <ComparisonTable results={results} />
         </div>
       </section>
 
       {/* Why These Matches */}
-      <section className="bg-navy px-6 py-12 md:py-16">
+      <section className="bg-pine px-6 py-16 md:py-20">
         <div className="mx-auto max-w-4xl">
-          <h2 className="mb-4 text-2xl font-extrabold tracking-tight text-white md:text-3xl">
-            Why These Matches?
+          <h2 className="mb-4 text-2xl font-extrabold tracking-tight text-stone-50 md:text-3xl">
+            Why these matches
           </h2>
-          <p className="text-base leading-relaxed text-white/70">{whyParagraph(answers)}</p>
+          <p className="text-base leading-relaxed text-stone-200">{whyParagraph(answers)}</p>
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
             {[
               { label: "Activity", value: answers.activity ? activityLabel[answers.activity] : "—" },
@@ -114,9 +112,9 @@ export default function ResultsPage() {
                     : humanize(answers.support),
               },
             ].map((item) => (
-              <div key={item.label} className="rounded-xl bg-white/10 p-4 backdrop-blur-sm">
-                <span className="text-xs font-medium uppercase tracking-wide text-teal">{item.label}</span>
-                <p className="mt-1 text-lg font-bold capitalize text-white">{item.value}</p>
+              <div key={item.label} className="rounded-md border border-stone-50/10 bg-stone-50/5 p-4">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-woodland-soft">{item.label}</span>
+                <p className="mt-1 font-mono text-lg font-semibold capitalize text-stone-50">{item.value}</p>
               </div>
             ))}
           </div>
@@ -124,11 +122,11 @@ export default function ResultsPage() {
       </section>
 
       {/* Actions */}
-      <section className="px-6 py-12 text-center">
+      <section className="px-6 py-16 text-center md:py-20">
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <button
             onClick={handleRetake}
-            className="rounded-xl border-2 border-navy px-6 py-3 font-bold text-navy transition-all hover:bg-navy hover:text-white active:scale-[0.98]"
+            className="rounded-md border-2 border-pine px-6 py-3 font-bold text-pine transition-colors hover:bg-pine hover:text-stone-50 active:scale-[0.98]"
           >
             Retake Quiz
           </button>
@@ -136,7 +134,7 @@ export default function ResultsPage() {
             href="https://www.topoathletic.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-xl bg-navy px-6 py-3 font-bold text-white transition-all hover:bg-navy/90 hover:shadow-md active:scale-[0.98]"
+            className="rounded-md bg-blaze-dark px-6 py-3 font-bold text-white transition-colors hover:bg-blaze-deep active:scale-[0.98]"
           >
             Shop All Topo Shoes
           </a>

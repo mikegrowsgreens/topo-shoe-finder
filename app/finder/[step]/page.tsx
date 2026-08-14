@@ -74,6 +74,13 @@ export default function QuizStepPage() {
     }
   }, [stepNum, router]);
 
+  // Clear pending auto-advance if the user navigates away mid-timer
+  useEffect(() => {
+    return () => {
+      if (autoAdvanceTimer.current) clearTimeout(autoAdvanceTimer.current);
+    };
+  }, []);
+
   // Hide footer on quiz pages
   useEffect(() => {
     const footer = document.querySelector("footer");
@@ -104,15 +111,15 @@ export default function QuizStepPage() {
   const nextLabel = stepNum < totalSteps ? stepLabelFor[path[stepNum].id] : "";
 
   return (
-    <div className="relative flex min-h-[calc(100dvh-57px)] flex-col bg-[#363A4A]">
+    <div className="contour-bg relative flex min-h-[calc(100dvh-57px)] md:min-h-[calc(100dvh-65px)] flex-col bg-pine bg-blend-soft-light">
       {/* Progress Bar */}
       <div className="shrink-0 px-6 pt-4">
-        <p className="mb-2 text-center text-xs font-medium uppercase tracking-widest text-white/50">
+        <p className="mb-2 text-center font-mono text-xs font-medium uppercase tracking-[0.08em] text-woodland-soft">
           {stepLabelFor[question.id]}
         </p>
-        <div className="mx-auto h-2 max-w-2xl overflow-hidden rounded-full bg-white/10">
+        <div className="mx-auto h-2 max-w-2xl overflow-hidden rounded-full bg-stone-50/10">
           <div
-            className="h-full rounded-full bg-teal transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-blaze transition-all duration-500 ease-out"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -125,14 +132,14 @@ export default function QuizStepPage() {
           {stepNum > 1 && (
             <button
               onClick={handleBack}
-              className="group flex flex-col items-start text-white/50 hover:text-white transition-colors"
+              className="group flex flex-col items-start text-stone-200/70 hover:text-stone-50 transition-colors"
               aria-label="Go to previous question"
             >
               <svg className="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
               </svg>
               <span className="text-xs font-medium">{prevLabel}</span>
-              <span className="text-[10px] text-white/30">Back</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-stone-200/70">Back</span>
             </button>
           )}
         </div>
@@ -151,7 +158,7 @@ export default function QuizStepPage() {
               <button
                 onClick={goNext}
                 disabled={!hasSelection}
-                className="inline-flex items-center gap-2 rounded-lg bg-teal px-8 py-3 text-base font-semibold text-white transition-all hover:bg-teal-dark disabled:opacity-40 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 rounded-md bg-blaze-dark px-8 py-3 text-base font-bold text-white transition-colors hover:bg-blaze-deep disabled:opacity-40 disabled:cursor-not-allowed"
                 aria-label={isLastStep ? "See my results" : "Continue"}
               >
                 {isLastStep ? "See My Results" : "Continue"}
@@ -167,7 +174,7 @@ export default function QuizStepPage() {
             {stepNum > 1 && (
               <button
                 onClick={handleBack}
-                className="inline-flex items-center gap-1 text-sm text-white/40 hover:text-white/70 transition-colors"
+                className="inline-flex items-center gap-1 text-sm text-stone-200/60 hover:text-stone-200 transition-colors"
                 aria-label="Go to previous question"
               >
                 <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -182,12 +189,12 @@ export default function QuizStepPage() {
         {/* Side Nav: Next */}
         <div className="hidden w-24 shrink-0 md:flex md:flex-col md:items-end md:pr-4">
           {stepNum < totalSteps && (
-            <div className="flex flex-col items-end text-white/30">
+            <div className="flex flex-col items-end text-stone-200/60">
               <svg className="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
               <span className="text-xs font-medium">{nextLabel}</span>
-              <span className="text-[10px]">Next</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.08em]">Next</span>
             </div>
           )}
         </div>

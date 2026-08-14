@@ -28,13 +28,13 @@ function OptionCard({
       aria-checked={isSelected}
       onClick={onSelect}
       className={`
-        w-full rounded-lg border text-center transition-all duration-200 ease-out
-        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal focus-visible:ring-offset-2 focus-visible:ring-offset-[#363A4A]
+        w-full rounded-md border text-center transition-colors duration-200 ease-out
+        focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blaze focus-visible:ring-offset-2 focus-visible:ring-offset-pine
         ${compact ? "px-5 py-3" : "px-6 py-4"}
         ${
           isSelected
-            ? "border-teal bg-teal/10 text-white"
-            : "border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10"
+            ? "border-blaze bg-blaze/15 text-stone-50"
+            : "border-stone-50/20 bg-stone-50/5 text-stone-50 hover:border-stone-50/40 hover:bg-stone-50/10"
         }
       `}
     >
@@ -58,12 +58,12 @@ export default function QuizQuestion({ question, selectedValue, onSelect }: Quiz
       <div className="mb-6 text-center">
         <h2
           id={`question-${question.id}`}
-          className="text-2xl font-bold tracking-tight text-white sm:text-3xl"
+          className="text-2xl font-extrabold tracking-tight text-stone-50 sm:text-3xl"
         >
           {question.title}
         </h2>
         {question.subtitle && (
-          <p className="mt-2 text-sm text-white/50">{question.subtitle}</p>
+          <p className="mt-2 text-sm text-stone-200/80">{question.subtitle}</p>
         )}
       </div>
 

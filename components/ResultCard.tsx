@@ -8,24 +8,22 @@ interface ResultCardProps {
   result: ScoredShoe;
 }
 
+// Rank = trail marker: flat color blocks, no gradients (DESIGN.md signature move 3).
 const rankConfig = {
   best: {
     label: "Best Match",
-    badgeClass: "bg-teal text-white",
-    ringClass: "ring-2 ring-teal/30",
-    headerBg: "bg-gradient-to-r from-teal to-teal-dark",
+    headerBg: "bg-blaze-dark",
+    ringClass: "ring-2 ring-blaze/40",
   },
   great: {
     label: "Great Match",
-    badgeClass: "bg-navy text-white",
-    ringClass: "ring-2 ring-navy/20",
-    headerBg: "bg-gradient-to-r from-navy to-navy/80",
+    headerBg: "bg-woodland",
+    ringClass: "ring-2 ring-woodland/30",
   },
   good: {
     label: "Good Match",
-    badgeClass: "bg-warm-gray-600 text-white",
-    ringClass: "ring-1 ring-warm-gray-200",
-    headerBg: "bg-gradient-to-r from-warm-gray-600 to-warm-gray-400",
+    headerBg: "bg-contour-ink",
+    ringClass: "ring-1 ring-contour/50",
   },
 };
 
@@ -45,20 +43,20 @@ export default function ResultCard({ result }: ResultCardProps) {
     : undefined;
 
   return (
-    <div className={`flex flex-col overflow-hidden rounded-2xl bg-white shadow-lg ${config.ringClass} transition-all hover:shadow-xl`}>
-      {/* Colored header bar */}
-      <div className={`${config.headerBg} px-5 py-3 flex items-center justify-between`}>
-        <span className="text-sm font-bold text-white uppercase tracking-wide">
+    <div className={`flex flex-col overflow-hidden rounded-lg bg-card shadow-sm ${config.ringClass} transition-shadow hover:shadow-md`}>
+      {/* Trail-marker header */}
+      <div className={`${config.headerBg} flex items-center justify-between px-5 py-3`}>
+        <span className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-white">
           {crossSell ? "Bonus Pick" : config.label}
         </span>
-        <span className="text-xs font-medium text-white/70 uppercase tracking-wide">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-white">
           {shoe.category === "road" ? "Road" : "Trail"}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
         {/* Product Image */}
-        <div className="relative mb-4 flex aspect-[4/3] items-center justify-center rounded-xl bg-warm-gray-50">
+        <div className="relative mb-4 flex aspect-[4/3] items-center justify-center rounded-md bg-stone-100">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageData?.hero || "/fallback/placeholder.svg"}
@@ -69,10 +67,10 @@ export default function ResultCard({ result }: ResultCardProps) {
         </div>
 
         {/* Name & Description — fixed height so cards align below */}
-        <h3 className="text-2xl font-extrabold tracking-tight text-navy">{displayName}</h3>
-        <p className="mt-1 min-h-[3rem] text-sm leading-relaxed text-warm-gray-600">{shoe.description}</p>
+        <h3 className="text-2xl font-extrabold tracking-tight text-ink">{displayName}</h3>
+        <p className="mt-1 min-h-[3rem] text-sm leading-relaxed text-ink-soft">{shoe.description}</p>
 
-        {/* Spec Grid — fixed height cells */}
+        {/* Spec Grid — map data: mono values, mono labels */}
         <div className="mt-4 grid grid-cols-2 gap-2">
           {[
             { label: "Stack", value: shoe.stack },
@@ -80,9 +78,9 @@ export default function ResultCard({ result }: ResultCardProps) {
             { label: "Weight", value: `${weightOz} oz` },
             { label: "Best For", value: useCaseLabel[shoe.useCases[0]] ?? shoe.category },
           ].map((spec) => (
-            <div key={spec.label} className="flex h-14 flex-col justify-center rounded-lg bg-warm-gray-50 px-3 py-2">
-              <span className="text-xs font-medium uppercase tracking-wide text-warm-gray-400">{spec.label}</span>
-              <p className="text-sm font-bold capitalize leading-tight text-topo-black">{spec.value}</p>
+            <div key={spec.label} className="flex h-14 flex-col justify-center rounded-md bg-stone-100 px-3 py-2">
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-contour-ink">{spec.label}</span>
+              <p className="font-mono text-sm font-semibold capitalize leading-tight text-ink">{spec.value}</p>
             </div>
           ))}
         </div>
@@ -90,8 +88,8 @@ export default function ResultCard({ result }: ResultCardProps) {
         {/* Match Reasons — grows to push CTA down */}
         <ul className="mt-4 flex-1 space-y-2" aria-label="Why this shoe matches">
           {matchReasons.map((reason, i) => (
-            <li key={i} className="flex items-start gap-2 text-sm text-warm-gray-600">
-              <svg className="mt-0.5 h-4 w-4 shrink-0 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <li key={i} className="flex items-start gap-2 text-sm text-ink-soft">
+              <svg className="mt-0.5 h-4 w-4 shrink-0 text-woodland" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
               <span>{reason}</span>
@@ -101,21 +99,21 @@ export default function ResultCard({ result }: ResultCardProps) {
 
         {/* Honest "skip it if" note */}
         {skipIf && (
-          <p className="mt-3 rounded-lg bg-warm-gray-50 px-3 py-2 text-xs leading-relaxed text-warm-gray-500">
-            <span className="font-bold uppercase tracking-wide text-warm-gray-400">Skip it if </span>
+          <p className="mt-3 rounded-md bg-stone-100 px-3 py-2 text-xs leading-relaxed text-ink-soft">
+            <span className="font-mono font-semibold uppercase tracking-[0.08em] text-contour-ink">Skip it if </span>
             {skipIf.replace(/^skip it if\s*/i, "")}
           </p>
         )}
 
         {/* Waterproof variant availability note */}
         {unselectedWpVariant && (
-          <p className="mt-2 text-xs text-warm-gray-500">
+          <p className="mt-2 text-xs text-ink-soft">
             Also available:{" "}
             <a
               href={unselectedWpVariant.pdpMens}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-teal underline-offset-2 hover:underline"
+              className="font-semibold text-blaze-deep underline-offset-2 hover:underline"
             >
               waterproof version
             </a>
@@ -128,7 +126,7 @@ export default function ResultCard({ result }: ResultCardProps) {
             href={pdpMens}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-xl bg-teal px-4 py-3 text-center font-bold text-white transition-all hover:bg-teal-dark hover:shadow-md active:scale-[0.98]"
+            className="flex-1 rounded-md bg-blaze-dark px-4 py-3 text-center font-bold text-white transition-colors hover:bg-blaze-deep active:scale-[0.98]"
             aria-label={`View ${displayName} Men's`}
           >
             Shop Men&apos;s
@@ -137,7 +135,7 @@ export default function ResultCard({ result }: ResultCardProps) {
             href={pdpWomens}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-xl border-2 border-navy px-4 py-3 text-center font-bold text-navy transition-all hover:bg-navy hover:text-white hover:shadow-md active:scale-[0.98]"
+            className="flex-1 rounded-md border-2 border-pine px-4 py-3 text-center font-bold text-pine transition-colors hover:bg-pine hover:text-stone-50 active:scale-[0.98]"
             aria-label={`View ${displayName} Women's`}
           >
             Shop Women&apos;s

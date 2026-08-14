@@ -3,84 +3,93 @@ import Link from "next/link";
 export default function FinderLanding() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section */}
-      <section className="relative flex min-h-[calc(100vh-57px)] items-center justify-center bg-[#363A4A] overflow-hidden">
-        {/* Subtle gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20" />
+      {/* Hero — dark pine, contour motif, left-aligned editorial-athletic */}
+      <section className="relative flex min-h-[calc(100dvh-57px)] md:min-h-[calc(100dvh-65px)] items-center overflow-hidden bg-pine">
+        <div className="contour-bg absolute inset-0 opacity-[0.14]" aria-hidden="true" />
 
-        <div className="relative mx-auto max-w-2xl px-6 text-center">
-          <p className="mb-6 text-sm font-medium uppercase tracking-widest text-teal">
-            Shoe Finder
+        <div className="relative mx-auto w-full max-w-4xl px-6 py-16">
+          <p className="mb-6 font-mono text-xs font-medium uppercase tracking-[0.08em] text-woodland-soft">
+            Topo Athletic · Shoe Finder
           </p>
 
-          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl">
-            Find Your
-            <span className="block text-teal">Perfect Shoe</span>
+          <h1 className="max-w-3xl text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-stone-50 sm:text-6xl md:text-7xl">
+            The right shoe is on this map.
           </h1>
 
-          <p className="mx-auto mt-5 max-w-md text-base text-white/50 md:text-lg">
-            Answer a few quick questions and we&apos;ll match you with the ideal Topo Athletic shoe
-            for your feet and your goals.
+          <p className="mt-6 max-w-md text-base leading-relaxed text-stone-200 md:text-lg">
+            Six questions about how and where you run. We score all{" "}
+            <span className="font-mono text-woodland-soft">20</span> Topo models against your
+            answers and hand you your top <span className="font-mono text-woodland-soft">3</span>.
           </p>
 
-          <div className="mt-10">
+          <div className="mt-10 flex flex-wrap items-center gap-5">
             <Link
               href="/finder/1"
-              className="group inline-flex items-center gap-2 rounded-lg bg-teal px-8 py-4 text-lg font-semibold text-white transition-all duration-200 hover:bg-teal-dark active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-blaze-dark px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-blaze-deep active:scale-[0.98]"
             >
-              Start Shoe Finder
+              Start the finder
               <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
               </svg>
             </Link>
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-stone-200/70">
+              ~60 seconds
+            </p>
           </div>
-
-          <p className="mt-4 text-xs text-white/30">Takes about 60 seconds</p>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="bg-white px-6 py-16 md:py-20">
+      {/* How it works — numbered mono list, not a card grid */}
+      <section className="bg-stone-50 px-6 py-16 md:py-20">
         <div className="mx-auto max-w-4xl">
-          <h2 className="mb-10 text-center text-3xl font-bold tracking-tight text-navy md:text-4xl">
-            How It Works
+          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-woodland">
+            Route
+          </p>
+          <h2 className="mb-10 text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
+            How it works
           </h2>
-          <div className="grid gap-6 sm:grid-cols-3">
+          <ol className="divide-y divide-stone-200 border-y border-stone-200">
             {[
-              { num: "01", title: "Answer Questions", desc: "Tell us about your activity, cushion, and fit preferences." },
-              { num: "02", title: "Get Matched", desc: "Our algorithm scores every shoe against your needs." },
-              { num: "03", title: "Compare & Shop", desc: "See your top 3 matches with full specs and shop links." },
+              { num: "01", title: "Answer six questions", desc: "Activity, terrain, cushion, and fit — the quiz branches to match your route." },
+              { num: "02", title: "Every shoe gets scored", desc: "A filter-then-rank engine runs the full 20-shoe catalog against your answers." },
+              { num: "03", title: "Compare your top 3", desc: "Full specs side by side, honest “skip it if” notes, and direct shop links." },
             ].map((step) => (
-              <div key={step.num} className="rounded-xl border border-warm-gray-200 p-6">
-                <span className="text-4xl font-bold text-teal/20">
-                  {step.num}
-                </span>
-                <h3 className="mt-2 text-lg font-bold text-navy">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-warm-gray-600">{step.desc}</p>
-              </div>
+              <li key={step.num} className="flex items-baseline gap-6 py-6">
+                <span className="font-mono text-sm font-semibold text-blaze-deep">{step.num}</span>
+                <div>
+                  <h3 className="text-lg font-bold text-ink">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-ink-soft">{step.desc}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Why Topo */}
-      <section className="bg-navy px-6 py-16 md:py-20">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-10 text-center text-3xl font-bold tracking-tight text-white md:text-4xl">
-            Why Topo Athletic?
+      {/* Why Topo — spec-sheet rows on dark pine */}
+      <section className="relative overflow-hidden bg-pine px-6 py-16 md:py-20">
+        <div className="contour-bg absolute inset-0 opacity-[0.08]" aria-hidden="true" />
+        <div className="relative mx-auto max-w-4xl">
+          <p className="mb-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-woodland-soft">
+            Field notes
+          </p>
+          <h2 className="mb-10 text-3xl font-extrabold tracking-tight text-stone-50 md:text-4xl">
+            Why Topo Athletic
           </h2>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <dl className="divide-y divide-stone-50/10 border-y border-stone-50/10">
             {[
-              { title: "Anatomical Toe Box", desc: "Room for natural toe splay without excess bulk." },
-              { title: "Low 5mm Drop", desc: "Promotes natural running form and foot mechanics." },
-              { title: "Trail to Road", desc: "Purpose-built shoes for every surface you run on." },
-            ].map((feature) => (
-              <div key={feature.title} className="rounded-xl border border-white/10 bg-white/5 p-5">
-                <h3 className="text-lg font-bold text-teal">{feature.title}</h3>
-                <p className="mt-2 text-sm text-white/60">{feature.desc}</p>
+              { term: "Anatomical toe box", desc: "Room for natural toe splay without excess bulk." },
+              { term: "Low 0–5mm drop", desc: "Promotes natural running form and foot mechanics." },
+              { term: "Trail to road", desc: "Purpose-built shoes for every surface you run on." },
+            ].map((row) => (
+              <div key={row.term} className="grid gap-1 py-5 sm:grid-cols-[220px_1fr] sm:gap-6">
+                <dt className="font-mono text-sm font-semibold uppercase tracking-[0.04em] text-woodland-soft">
+                  {row.term}
+                </dt>
+                <dd className="text-sm leading-relaxed text-stone-200">{row.desc}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </section>
     </div>
