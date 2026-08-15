@@ -62,6 +62,11 @@ export default function RootLayout({
           </div>
         </header>
         <main id="main-content">{children}</main>
+        <Script
+          src="https://mikegrowsgreens.com/frame.js"
+          data-theme="light"
+          strategy="lazyOnload"
+        />
         <footer className="mt-6 border-t border-stone-200 bg-stone-100 px-4 py-6">
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 text-center text-sm text-ink-soft">
             {/* eslint-disable-next-line @next/next/no-img-element */}
