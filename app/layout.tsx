@@ -65,7 +65,7 @@ export default function RootLayout({
         <Script
           src="https://mikegrowsgreens.com/frame.js"
           data-theme="light"
-          strategy="lazyOnload"
+          strategy="afterInteractive"
         />
         <footer className="mt-6 border-t border-stone-200 bg-stone-100 px-4 py-6">
           <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 text-center text-sm text-ink-soft">
