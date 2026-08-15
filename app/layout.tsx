@@ -65,6 +65,7 @@ export default function RootLayout({
         <Script
           src="https://mikegrowsgreens.com/frame.js"
           data-theme="light"
+          data-include="/finder"
           strategy="afterInteractive"
         />
         <footer className="mt-6 border-t border-stone-200 bg-stone-100 px-4 py-6">
