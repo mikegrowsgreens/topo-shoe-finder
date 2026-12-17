@@ -24,8 +24,9 @@
 #      ancestor of HEAD, someone deployed from elsewhere -> refuse.
 #   2. Build: the droplet records the BUILD_ID this script shipped (DEPLOYED_BUILD_ID). If the
 #      live .next/BUILD_ID differs, a build was shipped some other way -> refuse.
-#   3. Contents: public/ on the droplet is compared (checksums) with that SHA's copy. A file
-#      edited or added on the server -> refuse, and list it.
+#   3. Release: every shipped file's sha256 is in MANIFEST.sha256. Any file changed, removed or
+#      added on the server since -> refuse, and list it.
+#   4. Contents: public/ on the droplet is compared (checksums) with that SHA's copy.
 #
 # Never shipped or touched: .env* (carried over from the live release if present).
 set -euo pipefail
@@ -69,9 +70,13 @@ verify() {
   fi
 }
 
-if [ "$ROLLBACK" = 1 ]; then
+rollback() {
   echo "==> rolling back to $REMOTE.prev"
-  "${SSH[@]}" "set -e; test -d $REMOTE.prev; rm -rf $REMOTE.failed; mv $REMOTE $REMOTE.failed; mv $REMOTE.prev $REMOTE; pm2 restart $APP --update-env >/dev/null; pm2 save >/dev/null"
+  "${SSH[@]}" "set -e; test -d $REMOTE.prev; rm -rf $REMOTE.failed; if [ -d $REMOTE ]; then mv $REMOTE $REMOTE.failed; fi; mv $REMOTE.prev $REMOTE; pm2 restart $APP --update-env >/dev/null; pm2 save >/dev/null"
+}
+
+if [ "$ROLLBACK" = 1 ]; then
+  rollback
   verify
   echo "==> rolled back (bad release kept in $REMOTE.failed)"
   exit 0
@@ -107,6 +112,16 @@ if [ -n "$DEPLOYED" ]; then
   if [ "${REC:-}" != "${LIVE:-x}" ]; then
     echo "REFUSING: live BUILD_ID (${LIVE:-none}) is not the one this script shipped (${REC:-none})." >&2
     [ "$FORCE" = 1 ] || exit 1
+  fi
+  if ! MAN=$("${SSH[@]}" "cd $REMOTE && if [ ! -f MANIFEST.sha256 ]; then echo 'no MANIFEST.sha256 on the server'; else sha256sum --quiet -c MANIFEST.sha256 2>&1; find . -type f ! -name 'DEPLOYED_*' ! -name MANIFEST.sha256 ! -name '.env*' | sort | diff - <(cut -c67- MANIFEST.sha256 | sort) | grep '^<'; fi || true"); then
+    MAN="(manifest check failed to run)"
+  fi
+  if [ -n "$MAN" ]; then
+    echo "Release files changed on the server since ${DEPLOYED:0:7} (< = added there):"
+    printf '%s\n' "$MAN" | head -40 | sed 's/^/    /'
+    [ "$FORCE" = 1 ] || { echo "REFUSING: look at them first; --force overrides." >&2; exit 1; }
+  else
+    echo "==> release files match MANIFEST.sha256"
   fi
   BASE=$DEPLOYED
 else
@@ -152,9 +167,13 @@ fi
 if [ "$BUILD" = 1 ]; then
   echo "==> building locally"
   npm ci --no-audit --no-fund
+  npm run typecheck   # next.config ignores type errors at build time; gate them here
+  npm run lint
   npm run build
+  echo "$SHA" >.next/BUILT_FROM_SHA
 fi
 [ -f .next/BUILD_ID ] && [ -f .next/standalone/server.js ] || { echo "no standalone build — build first" >&2; exit 1; }
+[ "$(cat .next/BUILT_FROM_SHA 2>/dev/null)" = "$SHA" ] || { echo "REFUSING: .next was not built from HEAD by this script — drop --no-build" >&2; exit 1; }
 BUILD_ID=$(cat .next/BUILD_ID)
 
 # --- Stage -------------------------------------------------------------------
@@ -162,6 +181,11 @@ mkdir -p "$STAGE/rel/.next"
 cp -R .next/standalone/. "$STAGE/rel/"
 cp -R .next/static "$STAGE/rel/.next/static"
 git archive HEAD public | tar -x -C "$STAGE/rel"
+rm -f "$STAGE/rel/.next/BUILT_FROM_SHA"
+if [ -n "$(find "$STAGE/rel" -name '.env*' -print -quit)" ]; then
+  echo "REFUSING: a .env file ended up in the release bundle." >&2; exit 1
+fi
+(cd "$STAGE/rel" && find . -type f -print0 | sort -z | xargs -0 shasum -a 256 >../MANIFEST.sha256 && mv ../MANIFEST.sha256 MANIFEST.sha256)
 echo "$SHA" >"$STAGE/rel/DEPLOYED_SHA"
 echo "$BUILD_ID" >"$STAGE/rel/DEPLOYED_BUILD_ID"
 
@@ -170,15 +194,24 @@ echo "==> uploading release ${SHA:0:7} (BUILD_ID $BUILD_ID) to $REMOTE.incoming"
 rsync -az --delete --no-owner --no-group -e "$RSH" "$STAGE/rel/" "$HOST:$REMOTE.incoming/"
 
 echo "==> swapping releases + restarting pm2 $APP"
+# If anything after the first mv fails, put the old release back and restart it.
 "${SSH[@]}" "set -e
   for f in $REMOTE/.env $REMOTE/.env.*; do [ -e \"\$f\" ] && cp -p \"\$f\" $REMOTE.incoming/ || true; done
   rm -rf $REMOTE.prev
   mv $REMOTE $REMOTE.prev
+  trap 'echo SWAP FAILED, restoring previous release >&2; rm -rf $REMOTE.failed; [ -d $REMOTE ] && mv $REMOTE $REMOTE.failed; mv $REMOTE.prev $REMOTE; pm2 restart $APP --update-env >/dev/null' ERR
   mv $REMOTE.incoming $REMOTE
   pm2 restart $APP --update-env >/dev/null
+  trap - ERR
   pm2 save >/dev/null"
 
-verify
+if ! (verify); then
+  echo "==> verify failed: auto-rollback" >&2
+  rollback
+  verify
+  echo "FAILED: new release did not come up; previous release restored (bad one in $REMOTE.failed)." >&2
+  exit 1
+fi
 REMOTE_ID=$("${SSH[@]}" "cat $REMOTE/.next/BUILD_ID")
 [ "$BUILD_ID" = "$REMOTE_ID" ] || { echo "FAILED: BUILD_ID mismatch ($BUILD_ID local, $REMOTE_ID droplet)" >&2; exit 1; }
 echo "    BUILD_ID parity: $BUILD_ID"
