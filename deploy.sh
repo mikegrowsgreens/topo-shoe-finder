@@ -25,7 +25,7 @@
 #   2. Build: the droplet records the BUILD_ID this script shipped (DEPLOYED_BUILD_ID). If the
 #      live .next/BUILD_ID differs, a build was shipped some other way -> refuse.
 #   3. Release: every shipped file's sha256 is in MANIFEST.sha256. Any file changed, removed or
-#      added on the server since -> refuse, and list it.
+#      added on the server since -> refuse, and list it. (Next's runtime ISR/route caches excluded.)
 #   4. Contents: public/ on the droplet is compared (checksums) with that SHA's copy.
 #
 # Never shipped or touched: .env* (carried over from the live release if present).
@@ -113,7 +113,7 @@ if [ -n "$DEPLOYED" ]; then
     echo "REFUSING: live BUILD_ID (${LIVE:-none}) is not the one this script shipped (${REC:-none})." >&2
     [ "$FORCE" = 1 ] || exit 1
   fi
-  if ! MAN=$("${SSH[@]}" "cd $REMOTE && if [ ! -f MANIFEST.sha256 ]; then echo 'no MANIFEST.sha256 on the server'; else sha256sum --quiet -c MANIFEST.sha256 2>&1; find . -type f ! -name 'DEPLOYED_*' ! -name MANIFEST.sha256 ! -name '.env*' | sort | diff - <(cut -c67- MANIFEST.sha256 | sort) | grep '^<'; fi || true"); then
+  if ! MAN=$("${SSH[@]}" "cd $REMOTE && if [ ! -f MANIFEST.sha256 ]; then echo 'no MANIFEST.sha256 on the server'; else sha256sum --quiet -c MANIFEST.sha256 2>&1; find . -type f ! -name 'DEPLOYED_*' ! -name MANIFEST.sha256 ! -name '.env*' ! -path './.next/server/route-cache/*' ! -path './.next/cache/*' | sort | diff - <(cut -c67- MANIFEST.sha256 | sort) | grep '^<'; fi || true"); then
     MAN="(manifest check failed to run)"
   fi
   if [ -n "$MAN" ]; then
