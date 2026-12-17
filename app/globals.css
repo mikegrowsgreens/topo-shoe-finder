@@ -2,19 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
-
+/* Tokens are the single source of truth — see DESIGN.md ("USGS quad map"). */
 :root {
-  --navy: #1a365d;
-  --teal: #00a0a0;
-  --teal-dark: #007a7a;
-  --topo-black: #1a1a1a;
-  --warm-gray-50: #fafafa;
-  --warm-gray-100: #f5f5f5;
-  --warm-gray-200: #e5e5e5;
-  --warm-gray-400: #a3a3a3;
-  --warm-gray-600: #525252;
-  --warm-gray-800: #262626;
+  --stone-50: #efebdd;
+  --stone-100: #e6e1cf;
+  --stone-200: #d6d0b8;
+  --card: #f7f4ea;
+  --ink: #1f2a1d;
+  --ink-soft: #54604f;
+  --contour: #8a7a56;
+  --pine: #24371f;
+  --pine-deep: #182615;
+  --woodland: #3d6140;
+  --woodland-soft: #8fb98f;
+  --blaze: #e8630c;
+  --blaze-dark: #c24f05;
+  --blaze-deep: #a84303;
+  --contour-ink: #6e6142;
 }
 
 * {
@@ -22,11 +26,18 @@
 }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
-  color: var(--topo-black);
-  background: var(--warm-gray-50);
+  font-family: var(--font-archivo), sans-serif;
+  color: var(--ink);
+  background: var(--stone-50);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Contour-line motif — the identity carrier. Subtle, never decorative-blob. */
+.contour-bg {
+  background-image: url("/contours.svg");
+  background-size: 1600px 1000px;
+  background-repeat: repeat;
 }
 
 @layer components {
@@ -40,12 +51,12 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--blaze);
   outline-offset: 2px;
 }
 
 .skip-link {
-  @apply absolute left-[-9999px] top-0 z-50 bg-teal px-3 py-1 text-white;
+  @apply absolute left-[-9999px] top-0 z-50 bg-blaze-dark px-3 py-1 text-white;
 }
 .skip-link:focus {
   @apply left-0;
