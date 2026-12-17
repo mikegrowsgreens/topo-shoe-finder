@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
+import Link from "next/link";
 import Script from "next/script";
 import "./globals.css";
 
@@ -48,14 +49,14 @@ export default function RootLayout({
         </a>
         <header className="flex h-[57px] items-center border-b border-stone-200 bg-stone-50 px-4 md:h-[65px]">
           <div className="mx-auto flex w-full max-w-5xl items-center justify-between">
-            <a href="/finder" aria-label="Topo Athletic Shoe Finder home">
+            <Link href="/finder" aria-label="Topo Athletic Shoe Finder home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/topo-logo-horizontal.jpg"
                 alt="Topo Athletic"
                 className="h-8 w-auto mix-blend-multiply md:h-10"
               />
-            </a>
+            </Link>
             <span className="whitespace-nowrap rounded-md border border-woodland px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-woodland">
               Shoe Finder
             </span>

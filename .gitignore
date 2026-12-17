@@ -37,4 +37,3 @@ next-env.d.ts
 
 # deploy artifacts
 deploy.tar.gz
-deploy.sh
